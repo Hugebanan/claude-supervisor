@@ -1,7 +1,7 @@
 {
   "name": "claude-supervisor",
   "displayName": "Claude Supervisor",
-  "version": "1.3.0",
+  "version": "1.3.1",
   "description": "Dispatch and supervise local Claude Code CLI sessions with a native side-pane viewer (English & Chinese UI), model & reasoning effort controls, zero-polling wakeups, desktop Claude Code handoff, and automatic between-turn hook notifications.",
   "author": "Hugebanan",
   "homepage": "https://github.com/Hugebanan/claude-supervisor",

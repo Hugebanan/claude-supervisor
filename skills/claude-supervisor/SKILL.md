@@ -70,7 +70,7 @@ Optional safety & scope controls:
      EOF
      ```
    - Record `sessionId` and `cursor` (`<instanceId>:<seq>`) from the JSON output.
-   - When the plugin's sidecar is enabled and running, the user can watch Claude Code live in the side pane via `[Claude Supervisor](sidecar://claude-supervisor/claude_panel/)` (session switcher, live tool & message stream, cost/status badges, interrupt, and follow-up composer).
+   - **Always surface the one-click side-pane pill** `[Claude Supervisor](sidecar://claude-supervisor/claude_panel/)` in your reply right after starting or resuming a session so the user can open the live viewer (session switcher, tool & message stream, model/effort controls, usage heatmap) in one click.
 3. **Wait reactively on completion/error (NEVER poll in a loop)**:
    - **Doing other work while Claude runs**: you do NOT have to block on `wait`
      immediately. The bundled plugin hooks (`PreInvocation` + `Stop`)

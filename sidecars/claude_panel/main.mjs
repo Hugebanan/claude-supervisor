@@ -21,7 +21,7 @@ const LOGS_DIR = path.join(CACHE_DIR, "logs");
 const STATE_FILE = path.join(CACHE_DIR, "bridge.json");
 const PREFS_FILE = path.join(CACHE_DIR, "prefs.json");
 const REGISTRY_FILE = path.join(CACHE_DIR, "sessions.json");
-const PLUGIN_VERSION = "1.3.0";
+const PLUGIN_VERSION = "1.3.1";
 const NO_STORE = { "Cache-Control": "no-store" };
 
 fs.mkdirSync(LOGS_DIR, { recursive: true, mode: 0o700 });
