@@ -1,29 +1,30 @@
 # Claude Supervisor
 
-An **Antigravity** plugin for dispatching, monitoring, and supervising local **Claude Code CLI** (`claude`) sessions — featuring a native side-pane UI, model & reasoning effort controls, zero-polling reactive wakeups, between-turn lifecycle hooks, and Claude Desktop (`Code`) handoff.
+**English** | [简体中文](./README.zh-CN.md)
 
-一个用于 **Antigravity** 的本地 **Claude Code CLI** 监工插件：支持侧边栏实时查看对话与工具调用、模型与思考强度切换、零轮询阻塞唤醒、轮间自动提醒钩子，以及一键交接到桌面版 Claude Code。
+An **Antigravity** plugin for dispatching, monitoring, and supervising local **Claude Code CLI** (`claude`) sessions — featuring a native side-pane UI (Auto / English / Chinese), model & reasoning effort controls, zero-polling reactive wakeups, between-turn lifecycle hooks, and Claude Desktop (`Code`) handoff.
 
 ---
 
-## Features / 核心特性
+## Features
 
-- **Native Side-Pane Viewer（原生侧边栏监工面板）**:
-  - Home dashboard with model & reasoning effort controls (`Opus 5.6`, `Sonnet 5.6`, `Fable 5.2`, `Haiku 5.5`, plus explicit version IDs like `claude-opus-5-6` / `claude-sonnet-5-6` and 5 effort levels `low`–`max`).
-  - Dual-sided live conversation stream (Antigravity dispatches on the right, Claude Code updates & final replies on the left) with `markdown-it` rendering and 3 detail modes (**简洁 / 默认 / 详细**).
+- **Native Side-Pane Viewer (`English` & `简体中文`)**:
+  - Automatic language detection (`Auto` follows your system/browser locale, or switch manually between **English** and **简体中文** in Settings).
+  - Home dashboard with **Model** & **Reasoning Effort** controls (`Opus 5.6`, `Sonnet 5.6`, `Fable 5.2`, `Haiku 5.5`, explicit version IDs such as `claude-opus-5-6` / `claude-sonnet-5-6`, and 5 effort levels from `low` to `max`).
+  - Dual-sided live conversation stream (Antigravity dispatches on the right, Claude Code progress updates & final replies on the left) with `markdown-it` rendering and 3 detail levels (**Minimal / Default / Detailed**).
   - Slide-out **Session Tree** drawer grouped by project with search, rename (`F2`), and archive/unarchive — showing **only** your supervised dispatched tasks.
-  - Local token usage summary & daily activity heatmap.
-- **Zero-Polling Local Bridge（零依赖本地桥接）**:
+  - Local token usage summary & 1-year daily activity heatmap.
+- **Zero-Dependency Local Bridge**:
   - Pure Node.js (`>=18`) daemon driving `claude -p --output-format stream-json --verbose`, storing owner-only state/logs in `~/.gemini/cache/claude-supervisor/` and auto-exiting after 60 minutes idle.
   - Activity-aware stall watchdog (`--stall-timeout` + `--timeout`) and full session lifecycle (`start`, `send`, `resume`, `fork`, `wait`, `status`, `history`, `sessions`, `inbox`, `interrupt`, `stop`).
-- **Between-Turn Lifecycle Hooks（轮间自动提醒钩子）**:
-  - `PreInvocation` + `Stop` hooks notify Antigravity with prompt-injection-safe templates when background Claude Code turns finish or error.
-- **Claude Desktop (Code) Handoff（桌面端联动）**:
+- **Between-Turn Lifecycle Hooks**:
+  - `PreInvocation` + `Stop` hooks inject prompt-injection-safe reminders when background Claude Code turns finish or error.
+- **Claude Desktop (`Code`) Handoff**:
   - Optional setting to automatically open completed sessions in Claude Desktop via `claude --desktop --resume <sessionId>`.
 
 ---
 
-## Prerequisites / 环境要求
+## Prerequisites
 
 - **Antigravity** desktop app or CLI
 - **Claude Code CLI** (`claude`) installed and signed in (`claude auth login`)
@@ -31,7 +32,7 @@ An **Antigravity** plugin for dispatching, monitoring, and supervising local **C
 
 ---
 
-## Installation / 安装方式
+## Installation
 
 ### Option 1: Antigravity CLI (Recommended)
 
@@ -45,21 +46,25 @@ agy plugin install https://github.com/Hugebanan/claude-supervisor
 git clone https://github.com/Hugebanan/claude-supervisor.git ~/.gemini/config/plugins/claude-supervisor
 ```
 
-Then open **Customizations → Plugins → Claude Supervisor** in Antigravity to enable the plugin and its Sidecar panel (restart Antigravity if the new sidecar does not appear immediately), and open **`+` → Claude Supervisor** in the side pane.
+### Option 3: Release ZIP
+
+Download `claude-supervisor-v1.3.0.zip` from [Releases](https://github.com/Hugebanan/claude-supervisor/releases) and extract it to `~/.gemini/config/plugins/claude-supervisor`.
+
+After installing, open **Customizations → Plugins → Claude Supervisor** in Antigravity to enable the plugin and its Sidecar panel (restart Antigravity once if the new sidecar does not appear immediately), then open **`+` → Claude Supervisor** in the side pane.
 
 ---
 
-## Usage Examples / 使用示例
+## Quick Usage
 
 Simply ask Antigravity in natural language:
 
-- *"派 Claude Code 在当前仓库里实现这个功能，你来全程监工验收"*
-- *"让 Claude Code 先用 plan 模式分析这个需求并给出方案"*
-- *"列出我最近派给 Claude Code 的监管会话"*
+- *"Delegate this task to Claude Code in the current repo and supervise until verified"*
+- *"Have Claude Code analyze this requirement in plan mode first"*
+- *"List my recent supervised Claude Code sessions"*
 
 ---
 
-## Credits & License / 开源致谢与协议
+## Credits & License
 
 - Licensed under the **MIT License** (see [LICENSE](./LICENSE)).
 - The side-pane UI frontend (`sidecars/claude_panel/`) is adapted from [cxgit12138/codex-supervisor](https://github.com/cxgit12138/codex-supervisor) (MIT License).

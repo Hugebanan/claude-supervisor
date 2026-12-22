@@ -1,15 +1,15 @@
 {
   "name": "claude-supervisor",
   "displayName": "Claude Supervisor",
-  "version": "1.2.0",
-  "description": "Dispatch and supervise local Claude Code CLI sessions with a native side-pane viewer, model & effort selector, zero-polling wakeups, desktop Claude Code handoff, and automatic between-turn hook notifications.",
+  "version": "1.3.0",
+  "description": "Dispatch and supervise local Claude Code CLI sessions with a native side-pane viewer (English & Chinese UI), model & reasoning effort controls, zero-polling wakeups, desktop Claude Code handoff, and automatic between-turn hook notifications.",
   "author": "Hugebanan",
   "homepage": "https://github.com/Hugebanan/claude-supervisor",
   "repository": "https://github.com/Hugebanan/claude-supervisor",
   "logo": "assets/logo.svg",
   "suggestedPrompts": [
-    "派 Claude Code 在当前仓库里完成这个任务，你来全程监工验收",
-    "让 Claude Code 先用 plan 模式分析这个需求并给出方案",
-    "列出我最近派给 Claude Code 的监管会话"
+    "Delegate this task to Claude Code in the current repo and supervise until verified",
+    "Have Claude Code analyze this requirement in plan mode first and propose a plan",
+    "List my recent supervised Claude Code sessions"
   ]
 }

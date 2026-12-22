@@ -21,7 +21,7 @@ const LOGS_DIR = path.join(CACHE_DIR, "logs");
 const STATE_FILE = path.join(CACHE_DIR, "bridge.json");
 const PREFS_FILE = path.join(CACHE_DIR, "prefs.json");
 const REGISTRY_FILE = path.join(CACHE_DIR, "sessions.json");
-const PLUGIN_VERSION = "1.2.0";
+const PLUGIN_VERSION = "1.3.0";
 const NO_STORE = { "Cache-Control": "no-store" };
 
 fs.mkdirSync(LOGS_DIR, { recursive: true, mode: 0o700 });
@@ -142,6 +142,7 @@ function renderSidecarHtml() {
     '<script src="/controls.js"></script>',
     '<script src="/view.js"></script>',
     '<script src="/transport.js"></script>',
+    '<script src="/i18n.js"></script>',
   ].join("\n  ");
   return rawHtml
     .replace("<style><!-- STYLES --></style>", '<link rel="stylesheet" href="/styles.css">')
@@ -152,7 +153,7 @@ function renderSidecarHtml() {
 
 // --- Preferences & Supervised Registry ---
 function readPrefs() {
-  const base = { model: "", effort: "", serviceTier: "", permissionMode: "", openDesktop: false, ignoredUpdateVersion: "" };
+  const base = { model: "", effort: "", serviceTier: "", permissionMode: "", openDesktop: false, language: "auto", ignoredUpdateVersion: "" };
   if (!fs.existsSync(PREFS_FILE)) return base;
   try {
     const data = JSON.parse(fs.readFileSync(PREFS_FILE, "utf8"));
@@ -170,6 +171,7 @@ function savePrefs(patch = {}) {
   if (typeof patch.serviceTier === "string") next.serviceTier = patch.serviceTier.trim();
   if (typeof patch.permissionMode === "string") next.permissionMode = patch.permissionMode.trim();
   if (typeof patch.openDesktop === "boolean") next.openDesktop = patch.openDesktop;
+  if (patch.language === "auto" || patch.language === "en" || patch.language === "zh") next.language = patch.language;
   if (typeof patch.ignoredUpdateVersion === "string") next.ignoredUpdateVersion = patch.ignoredUpdateVersion;
   fs.writeFileSync(PREFS_FILE, JSON.stringify(next, null, 2), { mode: 0o600 });
   return next;
@@ -860,6 +862,7 @@ async function startServer() {
     ["/controls.js", [path.join(__dirname, "controls.js"), "application/javascript; charset=utf-8"]],
     ["/view.js", [path.join(__dirname, "view.js"), "application/javascript; charset=utf-8"]],
     ["/transport.js", [path.join(__dirname, "transport.js"), "application/javascript; charset=utf-8"]],
+    ["/i18n.js", [path.join(__dirname, "i18n.js"), "application/javascript; charset=utf-8"]],
   ]);
 
   const server = http.createServer((req, res) => {
